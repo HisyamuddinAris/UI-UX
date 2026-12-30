@@ -23,6 +23,11 @@ Reuse the technique, not that video's brand: its orange coin, copy and character
 
 A scene file sets `window.SCENE = { duration, draw(g, t), cues }`. `draw` must be a pure function
 of `t`: no accumulated state, no `Math.random` (use `M.rnd(seed)`).
+For another size or font, call `M.setup({ w, h, font })` first and list the files in `SCENE.fonts`.
+
+When the video is for a real product, learn its look, terms and true features before writing the
+script. Never put real customers, staff names, locations or amounts in it, and never publish or commit
+a private product's material to a public repository.
 
 ## The rules that make it work
 

@@ -2,7 +2,8 @@
 // No requestAnimationFrame state, no Math.random: any frame renders on its own,
 // which is what makes sub-frame motion blur and parallel rendering possible.
 (function (root) {
-  const W = 1920, H = 1080, TAU = Math.PI * 2;
+  let W = 1920, H = 1080, FONT = '"Schibsted Grotesk", sans-serif';
+  const TAU = Math.PI * 2;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const lerp = (a, b, p) => a + (b - a) * p;
   const E = {
@@ -61,7 +62,7 @@
   }
 
   // ---------- type ----------
-  const FONT = '"Schibsted Grotesk", sans-serif', SERIF = '"Instrument Serif", serif';
+  const SERIF = '"Instrument Serif", serif';
   // Units (words or letters) rise, unblur and fade in one by one, in space reserved
   // for the full line, so nothing already on screen shifts. Whole line exits up.
   // words: [{ text, at }]
@@ -283,6 +284,9 @@
     ctx.globalAlpha = 1;
   }
 
-  root.M = { W, H, TAU, clamp, lerp, E, tw, kick, rnd, mix, layer, withState, shadow, background, droplets, ball, headline, letters, slam, pill,
+  // Call first in a scene file to change the frame size or the caption font.
+  function setup({ w = W, h = H, font = FONT } = {}) { W = M.W = w; H = M.H = h; FONT = M.FONT = font; }
+
+  const M = root.M = { setup, W, H, TAU, clamp, lerp, E, tw, kick, rnd, mix, layer, withState, shadow, background, droplets, ball, headline, letters, slam, pill,
     FONT, SERIF, radiusFor, coin, slice, eyes, flame, vortex, box, ring, burst, smoke, speedlines, liquidWipe, cap, morph, capsules, cursor, renderFrame };
 })(window);
